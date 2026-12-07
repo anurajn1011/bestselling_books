@@ -1,0 +1,3 @@
+Place the entire RSA key into this file and change the file extension to .p8. 
+
+OR, simply just copy and paste your rsa_key into the include directory.

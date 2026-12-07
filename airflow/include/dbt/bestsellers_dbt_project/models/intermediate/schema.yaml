@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: int_book_authors
+    description: "One row per book and author, produced by splitting the semicolon-delimited author lists from staging. Feeds dim_authors and bridge_book_authors."
+    columns:
+      - name: book_key
+        description: "Surrogate key of the book. Joins to dim_books."
+        tests:
+          - not_null
+      - name: author_position
+        description: "Zero-based position of the author in the original list."
+        tests:
+          - not_null
+      - name: author_name
+        description: "Author name, trimmed."
+        tests:
+          - not_null
+      - name: author_nationality
+        description: "Nationality matched to this author by list position. NULL if the nationality list is shorter than the author list."
+      - name: author_gender
+        description: "Gender matched to this author by list position. NULL if the gender list is shorter than the author list."

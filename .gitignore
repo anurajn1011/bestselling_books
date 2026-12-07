@@ -1,0 +1,83 @@
+### Secrets and credential ###
+.env
+.env.*
+*.p8
+*.pem
+*.key
+rsa_key*
+**/secrets.toml
+airflow/include/streamlit_secrets/
+# airflow_settings.yaml
+.snowsql/
+.snowflake/
+**/profiles.yml
+# profiles.yml in the dbt project holds account/user details
+
+### PYTHON ###
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.eggs/
+build/
+dist/
+pip-wheel-metadata/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+### VENV ###
+venv/
+.venv/
+env/
+ENV/
+dbt_venv/
+
+### dbt ###
+target/
+dbt_packages/
+dbt_modules/
+logs/
+*.log
+.user.yml
+
+### AIRFLOW ###
+.astro/
+airflow/logs/
+airflow/plugins/__pycache__/
+airflow/include/**/target/
+airflow/include/**/dbt_packages/
+airflow/include/**/logs/
+nightly-wheels/
+standalone_admin_password.txt
+airflow.db
+airflow-webserver.pid
+webserver_config.py
+
+### STREAMLIT ###
+.streamlit/cache/
+streamlit/.streamlit/secrets.toml
+
+### JUPYTER ###
+.ipynb_checkpoints/
+
+### DATA ###
+*.csv
+*.parquet
+*.xlsx
+*.sqlite
+*.db
+
+### IDE ###
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+### OS ### 
+.DS_Store
+Thumbs.db
+desktop.ini

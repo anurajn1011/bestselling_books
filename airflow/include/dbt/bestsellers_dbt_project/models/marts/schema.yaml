@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: dim_books
+    columns:
+      - name: book_key
+        tests: [unique, not_null]
+  - name: dim_authors
+    columns:
+      - name: author_key
+        tests: [unique, not_null]
+      - name: author_gender
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Male', 'Female', 'Non-binary', 'Unknown']
+  - name: bridge_author_nationalities
+    description: "One row per author and nationality. Authors with several nationalities have several rows."
+    columns:
+      - name: author_key
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_authors')
+                field: author_key
+      - name: nationality
+        tests:
+          - not_null
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [author_key, nationality]
+  - name: dim_countries
+    columns:
+      - name: country_key
+        tests: [unique, not_null]
+  - name: bridge_book_authors
+    columns:
+      - name: book_key
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_books')
+                field: book_key
+      - name: author_key
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_authors')
+                field: author_key
+  - name: fct_bestseller_rankings
+    columns:
+      - name: row_id
+        tests: [unique, not_null]
+      - name: book_key
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_books')
+                field: book_key
+      - name: country_of_origin_key
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_countries')
+                field: country_key

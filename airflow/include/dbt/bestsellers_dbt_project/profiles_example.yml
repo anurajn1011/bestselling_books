@@ -1,0 +1,14 @@
+# Rename this to just profiles.yml
+bestsellers_dbt_project: # matching profiles in dbt_project.yml
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: your_snowflake_account
+      user: your_username
+      role: your_role
+      private_key_path: /usr/local/airflow/include/rsa_key.p8
+      database: your_db
+      schema: your_schema
+      warehouse: your_warehouse
+      threads: 1

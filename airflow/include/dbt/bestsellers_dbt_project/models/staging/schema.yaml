@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_bestsellers
+    description: "Cleaned 1:1 view of the raw bestseller source. One row per ranking entry. Author, nationality, and gender are still semicolon-delimited lists."
+    columns:
+      - name: row_id
+        description: "Unique ID for the ranking entry (lowercased, hyphens replaced with underscores)."
+        tests:
+          - unique
+          - not_null
+      - name: book_key
+        description: "Surrogate key hashed from book_title and publisher."
+        tests:
+          - not_null
+      - name: book_title
+        description: "Book title, trimmed."
+        tests:
+          - not_null
+      - name: publisher
+        description: "Publisher name, trimmed."
+      - name: rank_date
+        description: "Date of the ranking."
+        tests:
+          - not_null
+      - name: country_of_origin
+        description: "Country associated with the ranking list."
+      - name: book_rank
+        description: "Position of the book on the list."
+        tests:
+          - not_null
+      - name: authors
+        description: "Semicolon-delimited list of author names."
+      - name: nationalities
+        description: "Semicolon-delimited list of author nationalities, in the same order as authors."
+      - name: author_gender
+        description: "Semicolon-delimited list of author genders, in the same order as authors."
+      - name: country_of_publication
+        description: "Country where the book was published."

@@ -1,6 +1,5 @@
 # Rename this to just profiles.yml
 bestsellers_dbt_project: # matching profiles in dbt_project.yml
-  target: dev
   outputs:
     dev:
       type: snowflake
@@ -12,3 +11,4 @@ bestsellers_dbt_project: # matching profiles in dbt_project.yml
       schema: your_schema
       warehouse: your_warehouse
       threads: 1
+      type: snowflake

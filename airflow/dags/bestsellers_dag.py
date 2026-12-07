@@ -16,7 +16,7 @@ with DAG(
 
     fivetran_sync = FivetranOperator(
         task_id="fivetran_sync",
-        connector_id="salt_travelling",
+        connector_id="salt_travelling", # Update with your own connector id.
         fivetran_conn_id="fivetran",
     )
 

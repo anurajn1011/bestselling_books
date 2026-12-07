@@ -18,7 +18,7 @@ def dagbag():
 @pytest.fixture(scope="module")
 def dag(dagbag):
     '''Pull the bestsellers_pipeline out of  airflow/dags/'''
-    return dagbag.get_dag(DAG_ID)
+    return dagbag.dags.get(DAG_ID)
 
 def test_no_import_errors(dagbag):
     '''Check that there are no import errors.'''

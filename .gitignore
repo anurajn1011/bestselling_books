@@ -44,7 +44,7 @@ logs/
 .user.yml
 
 ### AIRFLOW ###
-.astro/
+# .astro/ # This comes with astronomer
 airflow/logs/
 airflow/plugins/__pycache__/
 airflow/include/**/target/

@@ -1,6 +1,6 @@
-# International Bestsellers - Data Warehousing/Engineering Project
+# International Bestsellers Dashboard
 
-The objective of this project was to construct an entire end to end pipeline for the sake of a dashboard, written in streamlit. Airflow orchestrates the data engineering pipeline. Fivetran is used to connect the raw data, stored in an AWS S3 bucket, to Snowflake. Then, dbt is utilized for data cleaning, transformation, and loading. Lastly, a streamlit app renders some visuals. 
+The objective of this project was to construct an entire end to end pipeline for the sake of a dashboard, written in streamlit, leveraging standard data warehousing/engineering tools. Airflow orchestrates the data engineering pipeline. Fivetran is used to connect the raw data, stored in an AWS S3 bucket, to Snowflake. Then, dbt is utilized for data cleaning, transformation, and loading. Lastly, a streamlit app renders some visuals. 
 
 ## Repository Structure
 ```
